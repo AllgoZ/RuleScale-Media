@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_SECONDARY_DISPLAY,
+  WHATSAPP_SECONDARY_URL,
+  WHATSAPP_URL,
+} from "@/lib/contact";
 import { getTurnstileSiteKey } from "@/lib/env";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { SERVICES, SITE_URL } from "@/lib/constants";
@@ -55,6 +60,14 @@ export default async function ContactPage() {
                   className="mt-1 flex min-h-11 items-center font-heading text-lg font-bold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-deep"
                 >
                   {WHATSAPP_DISPLAY}
+                </a>
+                <a
+                  href={WHATSAPP_SECONDARY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center font-heading text-lg font-bold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-deep"
+                >
+                  {WHATSAPP_SECONDARY_DISPLAY}
                 </a>
               </li>
             </ul>

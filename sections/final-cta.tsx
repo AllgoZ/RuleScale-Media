@@ -5,7 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import type { FinalCtaData } from "@/lib/cms/types";
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_SECONDARY_DISPLAY,
+  WHATSAPP_SECONDARY_URL,
+  WHATSAPP_URL,
+} from "@/lib/contact";
 
 const contactLink =
   "group flex min-h-14 items-center justify-between gap-4 py-3 font-heading text-xl font-bold tracking-tight text-paper transition-colors hover:text-white md:text-2xl";
@@ -62,6 +67,17 @@ export function FinalCTA({
               <li>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={contactLink}>
                   <span>WhatsApp {WHATSAPP_DISPLAY}</span>
+                  <ArrowUpRight size={22} aria-hidden="true" className="shrink-0 text-accent" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={WHATSAPP_SECONDARY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={contactLink}
+                >
+                  <span>WhatsApp {WHATSAPP_SECONDARY_DISPLAY}</span>
                   <ArrowUpRight size={22} aria-hidden="true" className="shrink-0 text-accent" />
                 </a>
               </li>

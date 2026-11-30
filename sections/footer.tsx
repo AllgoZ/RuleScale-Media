@@ -3,7 +3,12 @@ import Link from "next/link";
 import { LogoMark } from "@/components/doodles/logo-mark";
 import { Container } from "@/components/ui/container";
 import type { FooterData, NavLinkData } from "@/lib/cms/types";
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_SECONDARY_DISPLAY,
+  WHATSAPP_SECONDARY_URL,
+  WHATSAPP_URL,
+} from "@/lib/contact";
 
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
   instagram: Camera,
@@ -114,6 +119,16 @@ export function Footer({
                   className="text-paper/75 transition-colors hover:text-white"
                 >
                   WhatsApp {WHATSAPP_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={WHATSAPP_SECONDARY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-paper/75 transition-colors hover:text-white"
+                >
+                  WhatsApp {WHATSAPP_SECONDARY_DISPLAY}
                 </a>
               </li>
               <li>
