@@ -9,7 +9,12 @@ export function Reels({ items }: { items: ReelData[] }) {
   if (!items.length) return null;
 
   return (
-    <section id="reels" aria-labelledby="reels-heading" className="section on-ink overflow-hidden">
+    // Phones: a menu jump skips the top padding, so enough of the video is on screen to play.
+    <section
+      id="reels"
+      aria-labelledby="reels-heading"
+      className="section on-ink overflow-hidden max-md:-scroll-mt-20"
+    >
       <Container>
         <Reveal className="mx-auto max-w-xl text-center">
           <p className="eyebrow">{REELS_COPY.eyebrow}</p>

@@ -136,7 +136,7 @@ export function Header({
                 {PRIMARY_NAV.map((link) => (
                   <Link
                     key={link.href}
-                    href={link.href}
+                    href={"menuHref" in link ? link.menuHref : link.href}
                     onClick={() => close(false)}
                     className="flex min-h-[3.25rem] items-center justify-between border-b border-hairline font-heading text-[1.0625rem] font-semibold tracking-tight text-ink transition-colors hover:text-accent-deep"
                   >

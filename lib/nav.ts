@@ -7,7 +7,8 @@
 export const PRIMARY_NAV = [
   { label: "Work", href: "/#case-studies" },
   { label: "Services", href: "/#services" },
-  { label: "Videos", href: "/work/videos" },
+  // The hamburger menu opens the homepage reels; the desktop bar keeps the video page.
+  { label: "Videos", href: "/work/videos", menuHref: "/#reels" },
   { label: "Process", href: "/#process" },
   { label: "Blog", href: "/blog" },
 ] as const;
