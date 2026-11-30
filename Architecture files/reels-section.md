@@ -27,6 +27,19 @@ only its cover. The view count is typed by hand: use the platform's real figure 
 - Placement is one function, `stageStyle` in `reel-stage.tsx` (spread per breakpoint: `--spread`).
   With fewer than 4 reels the fan is thin or uneven; 5 or more looks as designed.
 
+## Phones (under 768 px wide)
+- One flat, large 9:16 card (full width minus the gutters, or as tall as the screen allows), a sliver of
+  the neighbours showing. A quick flick changes card as well as a longer drag.
+- The card plays the full video (`fullUrl`, with audio) with sound; swiping stops and rewinds the
+  previous one. Sound stops when less than 60% of the stage is on screen or the tab is hidden.
+- Browsers refuse sound before the first interaction: the video then plays muted with "Tap for sound".
+  The first tap, swipe or arrow turns sound on and primes every video (needed by iOS).
+- Tap the card to pause or resume. A mute button sits beside the arrows; there is no separate pause
+  button (it was covered by the floating WhatsApp button). The player dialog is not used, except
+  under reduced motion / data saver, where nothing autoplays.
+- The next reel preloads fully, the other neighbours only metadata. Full files are 4-8 MB each.
+- Wide screens are unaffected: flat/fan is switched by `--tilt`, `--shrink`, `--gap`, `--spread`.
+
 ## Files
 `sections/reels.tsx`, `components/video/reel-stage.tsx`, `lib/reels.ts`, `lib/reels-cloudinary.ts`,
 `lib/cms/reels.ts`, `payload/collections/reels.ts`, `payload/admin-views/reel-video-upload-field.tsx`,
