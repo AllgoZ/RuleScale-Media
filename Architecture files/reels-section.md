@@ -40,8 +40,25 @@ only its cover. The view count is typed by hand: use the platform's real figure 
 - The next reel preloads fully, the other neighbours only metadata. Full files are 4-8 MB each.
 - Wide screens are unaffected: flat/fan is switched by `--tilt`, `--shrink`, `--gap`, `--spread`.
 
+## Getting there
+- Hamburger menu (<1024px) → "Videos" opens `/#reels` (`menuHref` in `lib/nav.ts`). The desktop bar's "Videos"
+  still opens `/work/videos`.
+- On phones the section has `max-md:-scroll-mt-20`, so that jump skips the top padding and enough of the video is
+  on screen to play.
+- Known, site-wide: tapping a hamburger in-page link again while the URL already has that hash does not scroll.
+
 ## Files
 `sections/reels.tsx`, `components/video/reel-stage.tsx`, `lib/reels.ts`, `lib/reels-cloudinary.ts`,
 `lib/cms/reels.ts`, `payload/collections/reels.ts`, `payload/admin-views/reel-video-upload-field.tsx`,
 `app/(frontend)/api/reels/sign/route.ts`. Small registrations in `app/(frontend)/page.tsx`,
-`payload.config.ts`, `lib/cache/tags.ts`, `lib/home-copy.ts` (heading copy) and generated files.
+`payload.config.ts`, `lib/cache/tags.ts`, `lib/home-copy.ts` (heading copy), `lib/nav.ts` + `sections/header.tsx`
+(menu link) and generated files.
+
+## Open
+- Replace or clear the five view counts: they were made up when the section was seeded.
+- Confirm the brand names ("Thangam Clinic", "Hotel Haribhavan"), titles and client permission to be featured.
+- Test sound and swiping on a real iPhone and Android phone; try one upload in `/admin` → Reels.
+- Cloudinary free plan (25 credits a month, shared with all site images): estimated from file sizes, not measured,
+  at very roughly 4,000 desktop or 2,000 phone visits to this section a month.
+- The original videos are not in the repository (they were seeded from the local `videos/` folder, about 450 MB);
+  Cloudinary holds compressed copies.

@@ -1,6 +1,6 @@
 # Handover
 
-Last updated: 2026-11-24
+Last updated: 2026-11-30
 
 Fast orientation for the next person or agent. Read order: this file → `ARCHITECTURE.md` (how the system
 is built, rendering modes, caching, DB cap) → `CLAUDE.MD` (creative brief, brand, layout and performance
@@ -16,6 +16,22 @@ v4, live at https://www.rulescale.in on Vercel (deploys on push to `main`). Loca
 share ONE database.
 
 ## State at handover
+
+### 0. Homepage Reels section (2026-11-30, the latest work)
+Committed and pushed to `main`: `e3a65f6` (section, CMS collection, upload), `6969e84` (phone playback with sound),
+`3bb5b00` (hamburger "Videos" → `/#reels`). Full note: `Architecture files/reels-section.md`.
+- Between Work and Services: a looping 9:16 centre stage. ≥768px plays a silent preview on the centre card and opens
+  the full video on select; <768px shows one large card playing the full video with sound (muted with "Tap for sound"
+  until the first tap or swipe, because browsers require it).
+- Managed in `/admin` → **Reels** (upload straight to Cloudinary, ≤100 MB). Five reels are published.
+- **Schema change already applied to the shared database** (migration `20261130_071819_add_reels_collection`).
+- Verified: `tsc`, eslint, production build on a clean copy of each commit (no DB errors, `/` static), Playwright on
+  Chrome / Firefox / WebKit including simulated iOS sound blocking. The live homepage showed the section after the first
+  push and the phone layout after the second.
+- **Not verified:** real phones (iOS sound above all), audible output in WebKit, an upload through the logged-in admin
+  form, Vercel build logs, Lighthouse/bandwidth with video.
+
+### Redesign (2026-11-24)
 
 **Everything below was committed and pushed to `main` on 2026-11-24** in two commits on top of `c9a1f04` (the Content
 API): `05d35cd` (the whole redesign / performance / motion / wheel / contact change) and a follow-up (red `logo2.png`
@@ -114,6 +130,12 @@ additive data-layer change from the redesign: `videoUrl` in `PortfolioSummaryDat
 
 ## Owner decisions that were still open when this was pushed (the site is live, so treat as urgent)
 
+0. **Reel view counts are invented (live since 2026-11-30).** 296K, 285K, 247K, 224K and 209K were made up at the
+   owner's request to fill the design; visitors will read them as real results, which this project's content rules
+   forbid. Enter the platforms' real figures in `/admin` → Reels, or clear the field to hide the count. Also confirm
+   the brand names read off the footage ("Thangam Clinic", "Hotel Haribhavan"), the titles, and that each client
+   agrees to be featured (the clinic videos show identifiable people, and one includes a film clip).
+
 1. **Testimonials are fake.** All four quotes (Priya Anand / Marlow & Finch, Devon Marsh / Northbound,
    Elena Cho + Marcus Webb / Ferra) are seeded placeholders, and the design features one at display size.
    Replace or remove them in `/admin` first. The fallback in `lib/constants.ts` also contains fabricated
@@ -144,6 +166,16 @@ additive data-layer change from the redesign: `videoUrl` in `PortfolioSummaryDat
 6. **Logo tile**: confirm a dark square logo on the light header is what you want (see "New logo").
 
 ## Unverified / known gaps
+
+- **Reels (2026-11-30):** not tested on real phones; admin upload form not tried while logged in. A hamburger in-page
+  link (Services, Process, Videos) does not scroll again when the URL already has that hash (seen on the live site before
+  the Reels menu change; not fixed). Desktop "Videos" still opens `/work/videos`, which is empty while no portfolio
+  video is published. Publishing one also makes the old `#videos` band appear directly under Reels. Cloudinary free-plan
+  bandwidth is the likely first limit (estimate in `reels-section.md`). The original clips are not in the repository
+  (local `videos/` folder, about 450 MB).
+- **Update to gap 0 (2026-11-30):** later pushes deployed and the live homepage showed new CMS-backed content (the
+  reels), so those builds completed. The Vercel logs were still not read, so the original error is neither explained nor
+  ruled out for future builds.
 
 0. **OPEN: a Vercel build error was reported after the first push** (a Postgres error during static generation:
    `[cms] Failed to load homepage from Payload, falling back to constants.ts  Error: Failed query: select "homepage"."id", ...`).
@@ -183,6 +215,13 @@ additive data-layer change from the redesign: `videoUrl` in `PortfolioSummaryDat
 
 ## Rules that bite
 
+- Never `git add .` here: `videos/` holds files over GitHub's 100 MB limit, and `sites/`, `l.html`, `live.html` and the
+  reference PDF are deliberately uncommitted.
+- Deleting `.next` while `npm run dev` is running breaks it (500s until restarted). To check a production build without
+  touching a running dev server, build a copy: `git archive HEAD` into a temporary folder, add `.env.local`, `npm ci`,
+  `npm run build`, then delete the copy (it contains secrets).
+- The latest migration snapshot still records the old `site_settings.contact_email` default, so the next
+  `migrate:create` will include that `ALTER ... SET DEFAULT`; it is harmless, keep or delete it knowingly.
 - Schema change => `npm run payload migrate:create <name>`, review, `npm run payload migrate`,
   `npm run generate:types`. `push: false`; there is no auto-push.
 - **Local dev and production share one Supabase database with a 15-connection session pool.** Leftover
@@ -208,8 +247,8 @@ additive data-layer change from the redesign: `videoUrl` in `PortfolioSummaryDat
   In-page anchors need a leading `/` and keep their ids (`#top`, `#case-studies`, `#services`, `#process`,
   `#faq`, `#final-cta`, `#site-footer`).
 - Public queries on drafts-enabled collections must filter `_status: published`.
-- Homepage copy ownership: hero + work/video/clients framing live in `lib/home-copy.ts`; the primary nav
-  is `lib/nav.ts`; everything else (services, process, stats, FAQ, testimonials, problem, manifesto, final
+- Homepage copy ownership: hero + work/reels/video/clients framing live in `lib/home-copy.ts`; the primary nav
+  is `lib/nav.ts` (`menuHref` overrides a link in the hamburger menu only); everything else (services, process, stats, FAQ, testimonials, problem, manifesto, final
   CTA) is CMS-driven. CMS `hero` and `trustLogos` fields are no longer rendered.
 - Don't `Write` to a file you edited with `sed`/scripts without re-reading it first (the tool rejects
   stale writes). In this environment large heredocs in Bash can fail to parse; use the file tools. Git
@@ -217,6 +256,8 @@ additive data-layer change from the redesign: `videoUrl` in `PortfolioSummaryDat
 
 ## Suggested next steps
 
+0. **Reels:** replace or clear the view counts, test sound and swiping on an iPhone and an Android phone, upload one
+   reel in `/admin`, and watch Cloudinary usage for the first weeks.
 1. **Post-deploy checklist (do this first):** confirm the Vercel deployment succeeded; open `/admin` -> Site
    Settings and Footer and Save once (refreshes cached CMS reads); load `/`, `/blog`, a post, a case study,
    `/contact` on phone and desktop; check GTM/conversion events fire; confirm the contact email and Instagram link

@@ -1,10 +1,10 @@
 # Current Phase
 
-> **2026-11-24:** the redesign, new logo, performance pass, animations and hero project wheel were pushed to
-> `main`. Read `handover.md` (state, open owner decisions, post-deploy checklist) and `ARCHITECTURE.md` (how it is
+> **2026-11-30:** the homepage Reels section was added and pushed to `main`, on top of the 2026-11-24 redesign.
+> Read `handover.md` (state, open owner decisions) and `ARCHITECTURE.md` (how it is
 > built) first; the rows below that mention the older homepage describe history, not the current site.
 
-Last updated: 2026-11-24
+Last updated: 2026-11-30
 
 This is a fast pointer doc — "what phase is this project in, right now, and what's next." For
 the full architecture snapshot read `systemstatus.md`; for the dated history of *why* and *how*
@@ -23,6 +23,7 @@ don't let it drift into a second changelog.
 | Homepage UI/UX redesign | user request (not a numbered backend phase) | — | ✅ Complete (superseded by the 2026-11-22 redesign below) |
 | Frontend redesign v1-v3 (Ink/Paper/Red, Archivo, grid layout system) | `prompts/redesignui.md`, `redesignv2.md`, `redesignv3.md` | `redesign-handoff/` | ✅ Pushed to `main` 2026-11-24 |
 | New logo, performance pass, animations, hero project wheel, contact/Instagram update | user requests | `Architecture files/performance-audit.md`, `animation-plan.md` | ✅ Pushed to `main` 2026-11-24 |
+| Homepage Reels section (CMS videos, centre stage, phone playback, menu link) | user requests | `Architecture files/reels-section.md` | ✅ Pushed to `main` 2026-11-30 (real view counts and real-phone test pending) |
 | Production deploy fixes (Vercel) | — | — | ✅ Complete |
 | SEO domain migration (→ www.rulescale.in) | — | — | ✅ Complete |
 | Google Tag Manager | `prompts/gooleTagManager/googletagmanager..md` | — | ✅ Complete |

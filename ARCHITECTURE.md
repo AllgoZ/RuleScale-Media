@@ -1,14 +1,15 @@
 # Architecture
 
-Last updated: 2026-11-24. Describes the system **as committed and pushed to `main` on 2026-11-24** (redesign,
-new logo, performance pass, animations, hero project wheel, contact/Instagram update; Vercel deploys on push).
+Last updated: 2026-11-30. Describes the system **as committed and pushed to `main`**: the 2026-11-24 redesign
+(new logo, performance pass, animations, hero project wheel, contact/Instagram update) plus the 2026-11-30 homepage
+Reels section; Vercel deploys on push.
 Where this disagrees with
 `Architecture files/systemstatus.md` or parts of `AGENT.md`, this file and the code win.
 
 Companion docs: `CLAUDE.MD` (creative brief, brand, layout and performance rules), `handover.md`
 (state, risks, next steps), `AGENT.md` (commands), `Architecture files/CHANGELOG.md` (history),
 `Architecture files/performance-audit.md` (measurements and backlog), `Architecture files/content-api.md`
-(HTTP publishing).
+(HTTP publishing), `Architecture files/reels-section.md` (homepage reels).
 
 ---
 
@@ -25,7 +26,7 @@ Browser ──► Vercel (Next.js 16 App Router, React 19)
         Payload CMS 3 (in-process, same Next app: /admin, /api/[...slug], /api/graphql)
               │
               ├─► PostgreSQL (Supabase)   ← ONE database shared by local dev and production
-              ├─► Cloudinary              ← portfolio / blog images, uploads from the admin
+              ├─► Cloudinary              ← portfolio / blog images, reel videos, uploads from the admin
               ├─► Resend (optional)       ← lead emails (logged to console if no key)
               └─► Cloudflare Turnstile (optional)  ← form bot check (skipped if no key)
 Google Tag Manager (GTM-K28PK4V6) loads afterInteractive on every page.
@@ -47,7 +48,7 @@ All ○/● pages that read CMS data refresh via cache tags (section 4); detail 
 
 | Route | Mode | Notes |
 |---|---|---|
-| `/` | ○ | Hero, clients marquee, work, videos (only if ≥1 published video), services, why, results, process, testimonials, FAQ, final CTA |
+| `/` | ○ | Hero, clients marquee, work, reels (only if ≥1 visible reel), videos (only if ≥1 published video), services, why, results, process, testimonials, FAQ, final CTA |
 | `/contact` | ○ | The only enquiry form (`components/contact/contact-form.tsx` → `POST /api/contact`) |
 | `/form/influencer` | ○ | Multi-step creator application wizard (client; the only user of Framer Motion) |
 | `/work/videos` | ○ | Dark 9:16 video wall + native `<dialog>` lightbox |
@@ -60,7 +61,7 @@ All ○/● pages that read CMS data refresh via cache tags (section 4); detail 
 | `/blog/search` | ƒ | Must stay dynamic (query string) |
 | `/blog/rss.xml`, `/sitemap.xml` | ƒ (`force-dynamic`) | Deliberately not built at build time |
 | `/robots.txt`, `/icon-*.png`, `/opengraph-image-*` | ○ | Metadata routes |
-| `/api/contact`, `/api/influencer`, `/api/influencer/upload`, `/api/portfolio/upload`, `/api/leads/export`, `/api/health`, `/api/content/{posts,portfolio}` | ƒ | See section 6 |
+| `/api/contact`, `/api/influencer`, `/api/influencer/upload`, `/api/portfolio/upload`, `/api/reels/sign`, `/api/leads/export`, `/api/health`, `/api/content/{posts,portfolio}` | ƒ | See section 6 |
 | `/admin/**`, `/api/[...slug]`, `/api/graphql*` | ƒ | Payload |
 | `/next/preview`, `/next/exit-preview` | ƒ | Draft-mode toggles (need `PREVIEW_SECRET` + a logged-in admin) |
 
@@ -88,13 +89,31 @@ to make them static; search cannot.
   card has a caption strip under the image (the overlay chip is desktop-only); the stage always fills the pinned viewport height
   so there is no empty red below it. Reduced motion falls back to a static list via `.wheel-*` rules in `globals.css`.
 - `app/(frontend)/page.tsx` composes `sections/*` in order: hero → trust-logos (marquee) →
-  featured-work → videos → services → why → results → process → testimonials → faq → final-cta.
-  Copy ownership: hero/work/videos/clients framing in `lib/home-copy.ts`; everything else from the
-  Payload `homepage` global (with `lib/constants.ts` as fallback). Primary nav is `lib/nav.ts`; the full
-  CMS link set renders in the footer.
+  featured-work → reels → videos → services → why → results → process → testimonials → faq → final-cta.
+  Copy ownership: hero/work/reels/videos/clients framing in `lib/home-copy.ts`; reel entries from the `reels`
+  collection; everything else from the Payload `homepage` global (with `lib/constants.ts` as fallback). Primary nav is
+  `lib/nav.ts` (an item's `menuHref` replaces its link in the hamburger menu only: "Videos" → `/#reels` there,
+  `/work/videos` on desktop); the full CMS link set renders in the footer.
 - Client components are deliberately few: `header` (menu, focus trap), `ui/reveal`, `ui/animation-observer`, `template.tsx`, `ui/accordion`
-  (Radix), `ui/button` (Slot), `video/video-showcase`, `blog/share-buttons`, `contact/contact-form`,
+  (Radix), `ui/button` (Slot), `video/video-showcase`, `video/reel-stage`, `blog/share-buttons`, `contact/contact-form`,
   the influencer form, `error.tsx`. Everything else is a server component.
+
+### Homepage reels
+
+```
+/admin → Reels ── file ──► POST /api/reels/sign (signature) ──► browser uploads straight to Cloudinary (≤100 MB)
+        └─ save ─► reels collection ─► afterChange: revalidate tag "reels" + prepareReelRenditions()
+page.tsx ─► getReels() (lib/cms/reels.ts) ─► reelSources() (lib/reels.ts) ─► <Reels> ─► <ReelStage> (client)
+```
+
+- Three renditions per video, built by transformation URL: a silent 12 s 9:16 preview from the cover second, a
+  720p-class full file with audio, and a JPEG poster. A non-Cloudinary URL is used as-is, without a poster.
+- `ReelStage`: cards share one grid cell and are placed by `stageStyle(offset)`; CSS variables (`--card-w`,
+  `--spread`, `--gap`, `--tilt`, `--shrink`) turn the desktop fan into flat phone slides. `<768px` (matchMedia) switches
+  to inline playback of the full file with sound; wider screens play the preview and use a native `<dialog>` player.
+- Videos get a `src` only once the section is within 700px, and only for the centre card and its neighbours (kept
+  afterwards). Playback needs the stage on screen (34% desktop, 60% phone).
+- The view count is a hand-typed number in the CMS; nothing fetches it from a social platform.
 
 ## 4. Data layer and caching
 
@@ -108,7 +127,7 @@ page / generateMetadata ──► lib/cms/<thing>.ts getter
 ```
 
 - Tags are defined in `lib/cache/tags.ts`: `homepage`, `navigation`, `footer`, `siteSettings`,
-  `seoSettings`, `posts`, `post-<slug>`, `taxonomy`, `portfolio`, `portfolio-<slug>`.
+  `seoSettings`, `posts`, `post-<slug>`, `taxonomy`, `portfolio`, `portfolio-<slug>`, `reels`.
 - Payload collection/global hooks call `revalidateTagSafely(tag)` (`payload/hooks/revalidate.ts`,
   `revalidateTag(tag, "max")`) on save/delete. That invalidates the data cache **and** regenerates the
   static pages that used it, so editors see changes within seconds.
@@ -132,6 +151,8 @@ for `EMAXCONNSESSION`, `falling back to constants.ts`, `Failed to load`.
 
 Collections: `users` (roles, API keys), `posts` (drafts, Lexical body), `categories`, `tags`, `authors`,
 `portfolio` (image/video case items; Cloudinary URLs, `videoUrl`, `sortOrder`, featured flag),
+`reels` (title, brand, `videoUrl`, `views`, `coverSecond`, `sortOrder`, `visible`; no drafts; public reads see visible
+entries only, admin/editor create and update, admin deletes),
 `case-studies`, `testimonials`, `clients`, `projects`, `contracts`, `meetings`, `files`, `media`,
 `leads` (contact enquiries + attribution), `influencer-applications`.
 Globals: `homepage` (services, process, stats, FAQ, testimonials, problem, manifesto, final CTA),
@@ -145,6 +166,7 @@ export, Cloudinary upload field. CMS `hero` and `trustLogos` fields exist but ar
 | `POST /api/contact` | Validate → rate-limit (email + IP) → Turnstile (if keyed) → create `lead` → Resend emails (or console log) |
 | `POST /api/influencer`, `/api/influencer/upload` | Creator application + file upload; validation, duplicate check, rate limit |
 | `POST /api/portfolio/upload` | Cloudinary upload for the admin |
+| `POST /api/reels/sign` | Signs one direct browser-to-Cloudinary video upload (admin/editor session; mp4/mov/webm, folder `rulescale-reels`) |
 | `GET /api/leads/export` | CSV, authenticated |
 | `GET /api/health` | `select 1` against Postgres |
 | `POST /api/content/posts`, `/api/content/portfolio` | Agent publishing with `Authorization: users API-Key …` (editor role); upserts by slug; Markdown → Lexical. Full contract in `Architecture files/content-api.md` |
@@ -192,7 +214,9 @@ Why the site is fast, and what must not regress (details and numbers: `performan
    hero image/headline animate with transform only), one LCP image is `priority` (the hero tile), CLS is 0.
    The animation pass added ~2 KB of JS and did not change LCP (244-252 ms mobile, local).
 4. Images: Cloudinary through `next/image` with a 30-day optimiser cache; `/logo.png` cached 7 days.
-5. GTM `afterInteractive`; no render-blocking third parties.
+5. GTM `afterInteractive`; no render-blocking third parties. Reel video is deferred until the section is near and
+   one video plays at a time; sizes seen at seeding were about 0.8-1.6 MB per preview and 4-8 MB per full file. The
+   section was added after the measurements above and has not been re-measured.
 6. `next.config.ts` also sets `poweredByHeader: false` and `optimizePackageImports` for lucide and Radix.
 
 Regression checks: the build's route table must still show `○`/`●` for the pages in section 2;

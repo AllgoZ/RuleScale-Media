@@ -6,6 +6,36 @@ why, and (for the non-obvious ones) how it was diagnosed. Add new entries at the
 
 ---
 
+## 2026-11-30 - Homepage Reels section, phone playback, menu link (pushed to `main`)
+
+- **`e3a65f6` Reels section** between Work and Services: new `reels` Payload collection (title, brand, video, views,
+  cover second, order, visible) with a direct browser-to-Cloudinary upload field and a signing route
+  (`POST /api/reels/sign`, admin/editor only). Looping 9:16 centre stage (first built as a side-scrolling rail, replaced
+  the same day at the owner's request; only the stage was committed). Migration `20261130_071819_add_reels_collection`
+  **applied to the shared database**; it only adds the table and the locked-documents column. An unrelated
+  `site_settings.contact_email` default change that drizzle generated (drift from 2026-11-24) was removed from the
+  migration and from its snapshot, so the next `migrate:create` will propose it again.
+- **Content**: five videos from the local `videos/` folder, compressed with ffmpeg (three were over Cloudinary's 100 MB
+  free-plan limit) and uploaded to `rulescale-reels/`; Mahi Ghee first. **View counts (296K-209K) were made up at the
+  owner's request.** Brand names and titles were read off the footage.
+- **`6969e84` Phones (<768px)**: one large flat card playing the full video with sound; swipe/flick; previous video
+  stops and rewinds. Browsers block sound before the first interaction, so it starts muted with "Tap for sound", and the
+  first tap/swipe/arrow primes every video element (needed for iOS). The pause button is dropped on phones (the floating
+  WhatsApp button covered it); tapping the video pauses. Desktop output compared before/after at 1440, 1366x700, 1024
+  and 768: no differences.
+- **`3bb5b00` Menu**: the hamburger "Videos" item opens `/#reels` (`menuHref` in `lib/nav.ts`); the desktop bar still
+  opens `/work/videos`. `max-md:-scroll-mt-20` on the section skips its top padding on that jump; without it the video
+  stayed below the play threshold on a 360x640 screen.
+- **Checks**: `tsc` 0, eslint 0 errors, production build on a clean copy of each commit before pushing (no DB errors,
+  `/` static). Playwright on Chrome, Firefox and WebKit, including a simulation of iOS sound blocking. After the first two
+  pushes the live homepage showed the new markup about 3 minutes later.
+- **Not verified**: real phones (sound on iOS Safari especially), audible output in WebKit, an upload through the
+  logged-in `/admin` form (the signed upload was exercised directly against Cloudinary), Vercel build logs.
+- **Found, not fixed** (also true on the live site before this change): tapping a hamburger in-page link a second time,
+  when the URL already carries that hash, does not scroll.
+
+---
+
 ## 2026-11-24 (second push) - Red logo + compact mobile menu committed and pushed
 
 - Committed and pushed to `main` after `05d35cd`: the `logo2.png` logo (including the source file `claude files/logo2.png`), the

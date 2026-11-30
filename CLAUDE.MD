@@ -1,16 +1,17 @@
 You are an award-winning UI/UX designer (think Awwwards + Linear + Stripe + Notion quality) and
 a senior Next.js engineer, working on the RuleScale Media marketing site.
 
-> **Status (2026-11-24):** the redesigned site, the new logo, the performance pass, the animations, the hero
-> project wheel and the contact/Instagram update were **committed and pushed to `main`**
-> (https://github.com/AllgoZ/RuleScale-Media) on this date; Vercel deploys on push, so confirm the deployment in
-> the Vercel dashboard and run the post-deploy checklist in `handover.md` (production serves cached CMS reads,
-> so save Site Settings and Footer once in `/admin`). **A Vercel build error (Postgres error while loading the homepage
-> during static generation) was reported after the first push and is still unresolved — see `handover.md` gap 0.** This file is the creative brief, brand direction,
+> **Status (2026-11-30):** the redesigned site (pushed 2026-11-24) now also has the **homepage Reels section**
+> (CMS-managed 9:16 videos, phone playback with sound), **committed and pushed to `main`**
+> (https://github.com/AllgoZ/RuleScale-Media) on 2026-11-30; Vercel deploys on push. **The view counts on the reels are
+> invented figures awaiting real ones — see `handover.md` owner decisions.** A Vercel build error (Postgres error while
+> loading the homepage during static generation) was reported after the 2026-11-24 push and its log was never inspected —
+> see `handover.md` gap 0. This file is the creative brief, brand direction,
 > layout and performance rules for all future work; it describes the *redesigned* site. For current state,
 > what is unverified and what to do next, read `handover.md` first. For how the system is put together
 > (routes, rendering modes, data flow, caching, CMS, build constraints), read `ARCHITECTURE.md`. For dated
-> history, read `Architecture files/CHANGELOG.md` (2026-11-22 and 2026-11-24 entries). For commands/operations,
+> history, read `Architecture files/CHANGELOG.md` (2026-11-22, 2026-11-24 and 2026-11-30 entries). The Reels section
+> has its own note, `Architecture files/reels-section.md`. For commands/operations,
 > see `AGENT.md`. Note `Architecture files/systemstatus.md` and parts of `AGENT.md` still describe the
 > pre-redesign homepage — where they disagree with this file, `ARCHITECTURE.md` or the code, trust the code.
 
@@ -87,7 +88,8 @@ Palette, from the brand mark (`prompts/RuleScale Media logo design with color.pd
 Do not add another accent colour. Orange/yellow/blue/green appear only inside real project imagery.
 Typography: **Archivo only** (one variable font file), weight does the work. No other typeface.
 Tokens live in `app/(frontend)/globals.css`; shapes are mostly square-cornered (media 3–6px), pill
-shapes only for buttons/chips.
+shapes only for buttons/chips. One owner-requested exception: the Reels cards have 16px corners, like the
+social-reel reference they were built from. Do not spread that radius elsewhere.
 
 -----------------------------------
 LAYOUT RULES (enforced — see CHANGELOG 2026-11-22 iteration 3)
@@ -129,23 +131,29 @@ Homepage order (`app/(frontend)/page.tsx`) and each section's composition:
 2. **Clients** — ink marquee of real client names (from published portfolio items) separated by bolts.
 3. **Work** (`#case-studies`) — white; full-bleed-feel lead with overlapping ink caption, a pair of
    landscapes, then a big-type index with thumbnails.
-4. **Videos** (`#videos`) — ink; staggered edge-to-edge 9:16 wall with lightbox. **Renders only when
-   at least one video project is published.**
-5. **Services** (`#services`) — paper; sticky intro + three numbered groups as native `<details>`
+4. **Reels** (`#reels`) — ink; centred heading over a looping 9:16 centre stage
+   (`components/video/reel-stage.tsx`), content from the `reels` collection. ≥768px: one upright card plays a silent
+   preview, the others fan out behind it, selecting it opens the full video. <768px: one large flat card plays the full
+   video with sound. Moves only when the visitor moves it. Renders only when a visible reel exists.
+5. **Videos** (`#videos`) — ink; staggered edge-to-edge 9:16 wall with lightbox. **Renders only when
+   at least one video project is published.** (It is not published today; if it ever is, two ink video bands would sit
+   together — decide which to keep first.)
+6. **Services** (`#services`) — paper; sticky intro + three numbered groups as native `<details>`
    (all descriptions stay in the HTML).
-6. **Why us** — red split: Problem statements + Manifesto (CMS-driven).
-7. **Results** — giant numerals, no boxes.
-8. **Process** (`#process`) — ink; zig-zag rows with outlined numerals.
-9. **Testimonials** — one large featured quote + the rest small; nothing auto-rotates.
-10. **FAQ** (`#faq`) — white; sticky heading + accordion.
-11. **Final CTA** (`#final-cta`) — ink; headline, one button, direct contact links.
-12. Footer (`#site-footer`) — ink; links + giant dim wordmark.
+7. **Why us** — red split: Problem statements + Manifesto (CMS-driven).
+8. **Results** — giant numerals, no boxes.
+9. **Process** (`#process`) — ink; zig-zag rows with outlined numerals.
+10. **Testimonials** — one large featured quote + the rest small; nothing auto-rotates.
+11. **FAQ** (`#faq`) — white; sticky heading + accordion.
+12. **Final CTA** (`#final-cta`) — ink; headline, one button, direct contact links.
+13. Footer (`#site-footer`) — ink; links + giant dim wordmark.
 
 Other surfaces, all on the same system: `/blog` (+ article with sticky TOC, category/tag/author/
 search; `/blog` and `/blog?page=N` are prerendered, see "Performance & rendering rules"), `/work/[slug]`, `/work/videos` (dark wall), `/contact` (the only enquiry form — the
 homepage links to it), `/form/influencer`, branded `not-found` / `error`.
 Primary nav (`lib/nav.ts`): Work · Services · Videos · Process · Blog + "Start a project"; the full
-CMS link set (incl. Influencers, FAQ) lives in the footer.
+CMS link set (incl. Influencers, FAQ) lives in the footer. "Videos" differs by menu on purpose (owner request): the
+desktop bar opens `/work/videos`, the hamburger menu (<1024px) opens `/#reels` through the item's `menuHref`.
 
 -----------------------------------
 COPY & CONTENT RULES
@@ -155,7 +163,8 @@ COPY & CONTENT RULES
   ("in today's fast-paced digital landscape…", "we're passionate about…").
 - **Never invent** clients, testimonials, results, statistics, locations, partnerships, credentials
   or imagery. Use real portfolio assets only; flag missing facts for the owner instead of guessing.
-- Copy ownership: hero and work/video/clients framing in `lib/home-copy.ts`; everything else is
+- Copy ownership: hero and work/reels/video/clients framing in `lib/home-copy.ts`; reel titles, brands and view
+  counts in the `reels` collection; everything else is
   CMS-driven (Payload `homepage` global, `lib/constants.ts` as fallback). Never hardcode marketing
   copy in a section file; give any new Payload field a `defaultValue` in the brand voice.
 - Known content liabilities (see `handover.md`): placeholder testimonials, unverified headline stats,
@@ -167,7 +176,8 @@ MOTION
 
 Motion is part of the design (added 2026-11-24, plan: `Architecture files/animation-plan.md`) but stays
 restrained and fast. Still banned: scroll-jacking, parallax, scroll-linked JS (the hero project wheel is the one exception), cursor effects, count-up
-numbers, auto-rotating anything, looping decorative animation, animation on every element.
+numbers, auto-rotating anything, looping decorative animation, animation on every element. The Reels stage does not
+break this: it never advances by itself and is not scroll-linked (its one video loop is content, with a pause control).
 
 **Rules for any animation**
 - `transform` and `opacity` only (Tailwind v4 `translate-*`/`scale-*` use the separate `translate` /
@@ -192,6 +202,8 @@ numbers, auto-rotating anything, looping decorative animation, animation on ever
 - *Micro-interactions*: `Button` press scale / lift / arrow nudge, header `.nav-link` underline, services
   `<details>` smooth open/close (`.details-smooth`, progressive enhancement), image hover zooms, the marquee.
 - Native `<dialog>` for the video lightbox.
+- *Reels stage*: CSS transforms between positions (`stageStyle`; 0.6 s, 0.45 s on phones), drag/swipe follow, a fade for
+  the card that goes round the back of the loop; no motion under reduced motion.
 
 -----------------------------------
 TECH STACK (as built)
@@ -199,7 +211,7 @@ TECH STACK (as built)
 
 Next.js 16.2.12 (App Router) · TypeScript · Tailwind CSS v4 (CSS-first `@theme`, no
 `tailwind.config.js`) · Framer Motion (influencer form only) · Lucide Icons · Radix UI primitives (accordion,
-slot) · Payload CMS 3.86.0 + PostgreSQL (Supabase) · Cloudinary for portfolio/blog images.
+slot) · Payload CMS 3.86.0 + PostgreSQL (Supabase) · Cloudinary for portfolio/blog images and reel videos.
 
 ```
 public/           logo.png (the brand mark; also copied to app/(frontend)/favicon.ico + icon.png)
@@ -209,13 +221,14 @@ payload/          collections, globals, access control, hooks
 sections/         one component per homepage section (+ header, footer)
 components/
   ui/             Button, Container, Reveal, Accordion, WhatsAppButton
-  video/          VideoShowcase (grid + <dialog> lightbox), to-tiles
+  video/          VideoShowcase (grid + <dialog> lightbox), to-tiles, ReelStage (homepage reels)
   blog/           BlogIndex (shared by /blog and /blog/page/N), PostCard, PostCover (branded cover when no image), FeaturedPost, ArticleCta, ...
   doodles/        LogoMark (the logo PNG as <img>), BrandDevice (+ BoltGlyph)
   contact/ forms/ the enquiry form and the influencer wizard
 lib/
   cms/            the only code that talks to Payload (typed, cached getters)
   home-copy.ts nav.ts contact.ts video.ts video-poster.ts   layout-owned copy, nav, contact, video helpers
+  reels.ts reels-cloudinary.ts                              reel delivery URLs + rendition pre-generation
   constants.ts    fallback content + SITE_URL
   schema/ seo/ cache/ leads/ email/ blog/ influencer/       JSON-LD, metadata, cache tags, form back-ends
 ```
@@ -246,6 +259,9 @@ the full rendering/caching model: `ARCHITECTURE.md`.
   stay dependency-free.
 - **Images:** `next/image` for Cloudinary (`sizes` always set); `priority` only on the one LCP image
   (the hero tile). The logo is a plain `<img>` (`/logo.png` is not in `images.localPatterns`).
+- **Video:** nothing on the homepage downloads video until the Reels section is within 700px of the screen. Keep it so,
+  and keep one playing video at a time. The Cloudinary transformation strings in `lib/reels.ts` are used both to
+  pre-generate and to deliver: change them only together, and expect new renditions to be built.
 - **Third-party scripts:** GTM is `afterInteractive`. Nothing may use `beforeInteractive`.
 - **Build discipline (DB cap):** static generation talks to the same 15-session Postgres as production.
   `next.config.ts` pins the build to 1 worker / concurrency 1 — do not raise it. After every build check
