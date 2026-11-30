@@ -26,6 +26,12 @@ export const WORK_COPY = {
   cta: { label: "Talk about your project", href: "/contact" },
 } as const;
 
+export const REELS_COPY = {
+  eyebrow: "Reels",
+  heading: "Reels made for the scroll.",
+  lead: "Vertical video for brands, built for social feeds and ads.",
+} as const;
+
 export const VIDEO_COPY = {
   eyebrow: "Video",
   heading: "Content made for the scroll.",

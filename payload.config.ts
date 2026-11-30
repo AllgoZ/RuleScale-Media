@@ -18,6 +18,7 @@ import { Meetings } from "./payload/collections/meetings";
 import { Portfolio } from "./payload/collections/portfolio";
 import { Posts } from "./payload/collections/posts";
 import { Projects } from "./payload/collections/projects";
+import { Reels } from "./payload/collections/reels";
 import { Tags } from "./payload/collections/tags";
 import { Testimonials } from "./payload/collections/testimonials";
 import { Users } from "./payload/collections/users";
@@ -58,6 +59,7 @@ export default buildConfig({
     Testimonials,
     CaseStudies,
     Portfolio,
+    Reels,
     Leads,
     InfluencerApplications,
     Clients,

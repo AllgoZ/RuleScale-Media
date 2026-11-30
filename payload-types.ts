@@ -76,6 +76,7 @@ export interface Config {
     testimonials: Testimonial;
     'case-studies': CaseStudy;
     portfolio: Portfolio;
+    reels: Reel;
     leads: Lead;
     'influencer-applications': InfluencerApplication;
     clients: Client;
@@ -99,6 +100,7 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
+    reels: ReelsSelect<false> | ReelsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'influencer-applications': InfluencerApplicationsSelect<false> | InfluencerApplicationsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
@@ -420,6 +422,39 @@ export interface Portfolio {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Videos in the homepage Reels section (between Work and Services). Lower sort order shows first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reels".
+ */
+export interface Reel {
+  id: number;
+  title: string;
+  /**
+   * Client or brand name shown on the card.
+   */
+  brand: string;
+  videoUrl: string;
+  /**
+   * Shown on the card (284000 appears as 284K). Use the real figure from the platform; leave empty to hide it.
+   */
+  views?: number | null;
+  /**
+   * The frame used as the cover. The silent card preview starts here.
+   */
+  coverSecond?: number | null;
+  /**
+   * Lower numbers show first.
+   */
+  sortOrder?: number | null;
+  /**
+   * Untick to hide this reel from the site.
+   */
+  visible?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -755,6 +790,10 @@ export interface PayloadLockedDocument {
         value: number | Portfolio;
       } | null)
     | ({
+        relationTo: 'reels';
+        value: number | Reel;
+      } | null)
+    | ({
         relationTo: 'leads';
         value: number | Lead;
       } | null)
@@ -1039,6 +1078,21 @@ export interface PortfolioSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reels_select".
+ */
+export interface ReelsSelect<T extends boolean = true> {
+  title?: T;
+  brand?: T;
+  videoUrl?: T;
+  views?: T;
+  coverSecond?: T;
+  sortOrder?: T;
+  visible?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -12,6 +12,8 @@ export const CACHE_TAGS = {
   /** Categories + tags + authors list/detail reads, shared since these are small,
    * rarely-edited collections — per-type tags would be needless granularity. */
   taxonomy: "taxonomy",
+  /** The homepage reels list. */
+  reels: "reels",
   /** Any portfolio *list*-shaped read: featured homepage items, the video gallery,
    * related work. */
   portfolio: "portfolio",
