@@ -5,6 +5,7 @@ import * as migration_20260805_160816_add_influencer_social_followers from './20
 import * as migration_20260808_084309_enable_user_api_keys from './20260808_084309_enable_user_api_keys';
 import * as migration_20261024_140605_add_post_featured_image_url from './20261024_140605_add_post_featured_image_url';
 import * as migration_20261130_071819_add_reels_collection from './20261130_071819_add_reels_collection';
+import * as migration_20261222_083430_add_demo_sites from './20261222_083430_add_demo_sites';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261130_071819_add_reels_collection.up,
     down: migration_20261130_071819_add_reels_collection.down,
-    name: '20261130_071819_add_reels_collection'
+    name: '20261130_071819_add_reels_collection',
+  },
+  {
+    up: migration_20261222_083430_add_demo_sites.up,
+    down: migration_20261222_083430_add_demo_sites.down,
+    name: '20261222_083430_add_demo_sites'
   },
 ];

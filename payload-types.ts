@@ -77,6 +77,7 @@ export interface Config {
     'case-studies': CaseStudy;
     portfolio: Portfolio;
     reels: Reel;
+    'demo-sites': DemoSite;
     leads: Lead;
     'influencer-applications': InfluencerApplication;
     clients: Client;
@@ -101,6 +102,7 @@ export interface Config {
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     reels: ReelsSelect<false> | ReelsSelect<true>;
+    'demo-sites': DemoSitesSelect<false> | DemoSitesSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'influencer-applications': InfluencerApplicationsSelect<false> | InfluencerApplicationsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
@@ -457,6 +459,28 @@ export interface Reel {
   createdAt: string;
 }
 /**
+ * Redesign concepts for prospects. Each opens at www.rulescale.in/demo-sites/<link name>. Hidden from search engines, but anyone with the link can open it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "demo-sites".
+ */
+export interface DemoSite {
+  id: number;
+  name: string;
+  /**
+   * The last part of the link: /demo-sites/acme-interiors
+   */
+  slug: string;
+  htmlUrl: string;
+  wireframeUrl?: string | null;
+  /**
+   * Untick to take the link offline.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
@@ -794,6 +818,10 @@ export interface PayloadLockedDocument {
         value: number | Reel;
       } | null)
     | ({
+        relationTo: 'demo-sites';
+        value: number | DemoSite;
+      } | null)
+    | ({
         relationTo: 'leads';
         value: number | Lead;
       } | null)
@@ -1091,6 +1119,19 @@ export interface ReelsSelect<T extends boolean = true> {
   coverSecond?: T;
   sortOrder?: T;
   visible?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "demo-sites_select".
+ */
+export interface DemoSitesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  htmlUrl?: T;
+  wireframeUrl?: T;
+  published?: T;
   updatedAt?: T;
   createdAt?: T;
 }

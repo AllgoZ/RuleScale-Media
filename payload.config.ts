@@ -10,6 +10,7 @@ import { CaseStudies } from "./payload/collections/case-studies";
 import { Categories } from "./payload/collections/categories";
 import { Clients } from "./payload/collections/clients";
 import { Contracts } from "./payload/collections/contracts";
+import { DemoSites } from "./payload/collections/demo-sites";
 import { Files } from "./payload/collections/files";
 import { InfluencerApplications } from "./payload/collections/influencer-applications";
 import { Leads } from "./payload/collections/leads";
@@ -60,6 +61,7 @@ export default buildConfig({
     CaseStudies,
     Portfolio,
     Reels,
+    DemoSites,
     Leads,
     InfluencerApplications,
     Clients,

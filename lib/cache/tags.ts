@@ -14,6 +14,8 @@ export const CACHE_TAGS = {
   taxonomy: "taxonomy",
   /** The homepage reels list. */
   reels: "reels",
+  /** Demo site lookups. */
+  demoSites: "demo-sites",
   /** Any portfolio *list*-shaped read: featured homepage items, the video gallery,
    * related work. */
   portfolio: "portfolio",
