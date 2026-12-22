@@ -20,8 +20,8 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }
 
-/** The page around a demo. The demo fills the screen; the only additions are a small
- * Website / Wireframe toggle at the top edge, a loading screen and a WhatsApp button. */
+/** The page around a demo. The demo fills the screen; the only additions are small controls
+ * (RuleScale home link and Website / Wireframe toggle), a loading screen and a WhatsApp button. */
 export function renderDemoShell({
   name,
   slug,
@@ -60,24 +60,36 @@ a:focus-visible{outline:2px solid #ec3013;outline-offset:2px}
 main{position:fixed;inset:0;overflow:auto}
 iframe{display:block;width:100%;height:100%;border:0}
 main>img{display:block;max-width:100%;height:auto;margin:0 auto}
-nav{position:fixed;z-index:3;top:0;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:2px 4px 4px;border-radius:0 0 16px 16px;background:rgba(32,30,29,.85);color:#fff}
-nav a{display:flex;align-items:center;height:26px;padding:0 10px;border-radius:999px}
+nav{position:fixed;z-index:3;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:2px 4px 4px;border-radius:0 0 16px 16px;background:rgba(32,30,29,.9);color:#fff;white-space:nowrap}
+nav a{display:flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:999px}
 nav a[aria-current]{background:#d1260b}
-/* Phones: one small switch to the other view, beside a demo's menu button. */
-@media (max-width:600px){nav{top:22px;left:auto;right:66px;transform:none;padding:0;border-radius:999px}nav a{height:30px;padding:0 10px}nav a[aria-current]{display:none}}
+nav .home{width:28px;padding:0}
+nav .home img{width:18px;height:18px;border-radius:4px}
+nav .rule{width:1px;height:14px;margin:0 4px;background:rgba(255,255,255,.24)}
 .loader{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:#fff;font-size:14px;text-align:center;animation:give-up 0s linear 20s forwards}
 .loader::before{content:"";width:36px;height:36px;border:3px solid #eae8e6;border-top-color:#201e1d;border-radius:50%;animation:spin .8s linear infinite}
 .ready .loader{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .wa{position:fixed;z-index:3;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-/* Lifted on small screens so it clears a demo's own bottom action bar. */
-@media (max-width:900px){.wa{bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* Phones and tablets: the controls sit at the bottom, clear of a demo's own header and action bar. */
+@media (max-width:900px){
+nav{top:auto;bottom:calc(78px + env(safe-area-inset-bottom));left:14px;transform:none;height:44px;padding:4px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+nav a{height:36px;padding:0 12px}
+nav .home{width:36px;padding:0}
+nav .home img{width:22px;height:22px}
+.wa{right:14px;bottom:calc(78px + env(safe-area-inset-bottom));width:44px;height:44px}
+main>img{padding-bottom:136px}
+}
 @keyframes spin{to{transform:rotate(1turn)}}
 @keyframes give-up{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.loader::before{animation:none}}
 </style>
 </head>
 <body>
-${wireframeUrl ? `<nav aria-label="Demo view">${tab(base, "Website", !showWireframe)}${tab(`${base}?view=wireframe`, "Wireframe", showWireframe)}</nav>` : ""}
+<nav aria-label="Demo controls"><a class="home" href="/" aria-label="Go to RuleScale Media" title="rulescale.in"><img src="/logo.png" alt="" width="22" height="22"></a>${
+  wireframeUrl
+    ? `<span class="rule" aria-hidden="true"></span>${tab(base, "Website", !showWireframe)}${tab(`${base}?view=wireframe`, "Wireframe", showWireframe)}`
+    : ""
+}</nav>
 <main>
 ${
   showWireframe
