@@ -38,3 +38,11 @@ export const VIDEO_COPY = {
   lead: "Short-form video and campaign content, built for social and ads.",
   allLabel: "See all video work",
 } as const;
+
+/** The Templates page (/demo-sites). */
+export const TEMPLATES_COPY = {
+  title: "Website templates",
+  lead: "Website concepts we have designed. Open a folder to see the site.",
+  open: "Open site",
+  empty: "No templates published yet.",
+};

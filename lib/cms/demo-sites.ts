@@ -24,3 +24,33 @@ const getCachedDemoSite = unstable_cache(fetchDemoSite, [CACHE_TAGS.demoSites], 
 export async function getDemoSite(slug: string) {
   return DEMO_SLUG_PATTERN.test(slug) ? getCachedDemoSite(slug) : null;
 }
+
+async function fetchDemoSites() {
+  const payload = await getPayloadClient();
+  const result = await payload.find({
+    collection: "demo-sites",
+    where: { published: { equals: true } },
+    depth: 0,
+    limit: 100,
+    sort: "name",
+  });
+  return result.docs.map((doc) => ({
+    slug: doc.slug,
+    name: doc.name,
+    wireframeUrl: doc.wireframeUrl || null,
+  }));
+}
+
+const getCachedDemoSites = unstable_cache(fetchDemoSites, [`${CACHE_TAGS.demoSites}-list`], {
+  tags: [CACHE_TAGS.demoSites],
+});
+
+/** Every published demo, for the Templates page. */
+export async function getDemoSites() {
+  try {
+    return await getCachedDemoSites();
+  } catch (error) {
+    console.error("[cms] Failed to load demo sites from Payload", error);
+    return [];
+  }
+}

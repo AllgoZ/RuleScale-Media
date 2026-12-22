@@ -27,3 +27,7 @@ The migration also sets the `site_settings.contact_email` column default to the 
 (drift from an earlier change). Because `next build` / `next start` run pending migrations against
 whatever `DATABASE_URL` points at, a local production build before deployment applies this migration
 to the shared database.
+
+## Templates page
+`/demo-sites` (menu: **Templates**) lists every published demo as a folder, so publishing a demo also
+lists it publicly. The page and demos stay `noindex`.
