@@ -13,7 +13,8 @@ asset paths do not work.
 - Collection `demo-sites` (`payload/collections/demo-sites.ts`), migration `add_demo_sites`.
 - Files go straight from the browser to Cloudinary (`/api/demo-sites/sign`), so the serverless
   request limit does not apply. The database holds only their URLs.
-- `app/(frontend)/demo-sites/[slug]/route.ts` returns the bar with the Website / Wireframe switch;
+- `app/(frontend)/demo-sites/[slug]/route.ts` returns a full-screen frame with a small Website / Wireframe toggle,
+  a loading screen and RuleScale's WhatsApp button;
   `.../site/route.ts` streams the uploaded HTML. Both are route handlers: no site layout, no GTM.
 
 ## Protections (keep them)
