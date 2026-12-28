@@ -20,7 +20,10 @@ type Checkout = {
 };
 
 type RazorpayWindow = Window & {
-  Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  Razorpay?: new (options: Record<string, unknown>) => {
+    open: () => void;
+    on: (event: string, listener: () => void) => void;
+  };
 };
 
 function loadCheckout() {
@@ -43,6 +46,32 @@ async function owns(slug: string) {
   return Boolean(data.orders?.some((order) => order.productSlug === slug));
 }
 
+/** Lets a buyer finish on WhatsApp when online payment does not work for them. */
+function WhatsAppFallback({ href, prominent = false }: { href: string; prominent?: boolean }) {
+  if (prominent) {
+    return (
+      <Button asChild variant="ghost" className="w-full">
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {SHOP_COPY.payOnWhatsApp}
+        </a>
+      </Button>
+    );
+  }
+  return (
+    <p className="mt-3 text-center text-sm text-ink-soft">
+      {SHOP_COPY.payTrouble}{" "}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center font-semibold text-accent-deep underline underline-offset-4"
+      >
+        {SHOP_COPY.payOnWhatsApp}
+      </a>
+    </p>
+  );
+}
+
 /** The buy button on a product page, or the way to the files for someone who already owns it. */
 export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boolean; enquiryUrl: string }) {
   const router = useRouter();
@@ -50,6 +79,7 @@ export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boo
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [payFailed, setPayFailed] = useState(false);
 
   useEffect(() => {
     owns(slug).then(setOwned).catch(() => {});
@@ -60,6 +90,7 @@ export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boo
     const form = new FormData(event.currentTarget);
     setBusy(true);
     setError(null);
+    setPayFailed(false);
     try {
       const response = await fetch("/api/shop/checkout", {
         method: "POST",
@@ -73,7 +104,7 @@ export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boo
       const Razorpay = (window as RazorpayWindow).Razorpay!;
       // Popups often fail inside social apps' browsers, so those use a full-page redirect.
       const inApp = /Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
-      new Razorpay({
+      const razorpay = new Razorpay({
         key: checkout.keyId,
         order_id: checkout.razorpayOrderId,
         amount: checkout.amount,
@@ -98,9 +129,12 @@ export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boo
             owns(slug).then(setOwned).catch(() => {});
           },
         },
-      }).open();
+      });
+      razorpay.on("payment.failed", () => setPayFailed(true));
+      razorpay.open();
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "Could not start the payment.");
+      setPayFailed(true);
       setBusy(false);
     }
   }
@@ -125,9 +159,12 @@ export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boo
 
   if (!open) {
     return (
-      <Button variant="accent" className="mt-6 w-full" onClick={() => setOpen(true)}>
-        {SHOP_COPY.buy}
-      </Button>
+      <>
+        <Button variant="accent" className="mt-6 w-full" onClick={() => setOpen(true)}>
+          {SHOP_COPY.buy}
+        </Button>
+        <WhatsAppFallback href={enquiryUrl} />
+      </>
     );
   }
 
@@ -150,6 +187,7 @@ export function BuyBox({ slug, canBuy, enquiryUrl }: { slug: string; canBuy: boo
         {busy ? "Please wait…" : SHOP_COPY.pay}
       </Button>
       <p className="text-sm text-ink-soft">{SHOP_COPY.payNote}</p>
+      <WhatsAppFallback href={enquiryUrl} prominent={payFailed} />
     </form>
   );
 }

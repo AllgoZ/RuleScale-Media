@@ -60,6 +60,8 @@ export const SHOP_COPY = {
   buy: "Buy and download",
   pay: "Continue to payment",
   payNote: "Secure payment by Razorpay. Your number lets you reopen your files.",
+  payTrouble: "Payment not working?",
+  payOnWhatsApp: "Buy on WhatsApp",
   download: "Download your files",
   accessTitle: "Your downloads",
   owned: "Already bought? Open your files",
