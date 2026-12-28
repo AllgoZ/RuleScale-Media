@@ -170,6 +170,7 @@ export type SiteSettingsData = {
   url: string;
   contactEmail: string;
   sameAs: string[];
+  showWhatsAppButton: boolean;
 };
 
 export type SEOSettingsData = {

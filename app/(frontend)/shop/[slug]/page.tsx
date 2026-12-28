@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { ArrowLeft, FileDown } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/shop/buy-box";
+import { ProductNote } from "@/components/shop/product-note";
 import { Container } from "@/components/ui/container";
 import { transformImage } from "@/lib/cloudinary";
 import { getProduct, getProducts } from "@/lib/cms/shop";
@@ -52,7 +55,11 @@ export default async function ProductPage({ params }: Props) {
   return (
     <main className="section">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
+        <Link href="/shop" className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-deep">
+          <ArrowLeft size={16} aria-hidden="true" />
+          {SHOP_COPY.back}
+        </Link>
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-8">
           <div className="flex flex-col gap-4 lg:col-span-7 lg:col-start-1 lg:row-start-1">
             {product.images.map((image, index) => (
               <Image
@@ -68,20 +75,27 @@ export default async function ProductPage({ params }: Props) {
             ))}
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9 lg:row-start-1">
-            <div className="lg:sticky lg:top-28">
-              <h1 className="text-section text-balance">{product.name}</h1>
-              <p className="text-lead mt-4">{product.summary}</p>
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
+            <div className="rounded-md bg-white p-6 md:p-8 lg:sticky lg:top-28">
+              <span className="inline-block rounded-full bg-paper px-3 py-1 text-xs font-semibold">{SHOP_COPY.kind}</span>
+              <h1 className="text-section mt-4 text-balance">{product.name}</h1>
+              <p className="text-lead mt-3">{product.summary}</p>
               <p className="mt-6 font-heading text-4xl font-extrabold tracking-tight">{formatPrice(product.price)}</p>
+              {product.note ? (
+                <p className="mt-3">
+                  <ProductNote>{product.note}</ProductNote>
+                </p>
+              ) : null}
               <BuyBox slug={product.slug} canBuy={sellingEnabled() && product.files.length > 0} enquiryUrl={enquiry} />
 
               {product.files.length ? (
                 <>
-                  <h2 className="mt-10 font-heading text-lg font-bold">{SHOP_COPY.included}</h2>
-                  <ul className="mt-4 flex flex-col gap-3">
+                  <h2 className="mt-8 font-heading text-lg font-bold">{SHOP_COPY.included}</h2>
+                  <ul className="mt-3 flex flex-col gap-2">
                     {product.files.map((file, index) => (
-                      <li key={index} className="flex items-baseline justify-between gap-4">
-                        <span>{file.label}</span>
+                      <li key={index} className="flex items-center gap-3 rounded-md bg-paper px-4 py-3">
+                        <FileDown size={18} aria-hidden="true" className="shrink-0 text-accent-deep" />
+                        <span className="min-w-0 flex-1 break-words">{file.label}</span>
                         <span className="shrink-0 text-sm text-ink-soft">
                           {file.type}
                           {file.size ? `, ${formatBytes(file.size)}` : ""}

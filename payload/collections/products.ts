@@ -66,6 +66,14 @@ export const Products: CollectionConfig = {
       admin: { description: "One or two sentences, shown under the name and in search results." },
     },
     {
+      name: "note",
+      label: "Note by the price",
+      type: "text",
+      maxLength: 160,
+      defaultValue: "This is not a physical product. You get digital files to download.",
+      admin: { description: "Small text shown to buyers. Clear it to hide the note." },
+    },
+    {
       name: "description",
       type: "textarea",
       admin: { description: "Leave an empty line between paragraphs." },

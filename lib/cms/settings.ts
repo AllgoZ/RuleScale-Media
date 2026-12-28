@@ -19,6 +19,7 @@ const FALLBACK_SITE_SETTINGS: SiteSettingsData = {
   url: SITE_URL,
   contactEmail: CONTACT_EMAIL,
   sameAs: [INSTAGRAM_URL],
+  showWhatsAppButton: true,
 };
 
 const FALLBACK_SEO_SETTINGS: SEOSettingsData = {
@@ -53,6 +54,7 @@ async function fetchSiteSettingsFromPayload(): Promise<SiteSettingsData> {
     sameAs: doc.sameAs?.length
       ? doc.sameAs.map((entry) => entry.url)
       : FALLBACK_SITE_SETTINGS.sameAs,
+    showWhatsAppButton: doc.showWhatsAppButton !== false,
   };
 }
 

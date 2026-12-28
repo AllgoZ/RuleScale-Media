@@ -51,7 +51,9 @@ export const TEMPLATES_COPY = {
 export const SHOP_COPY = {
   title: "Shop",
   lead: "Designs from our studio, ready to download and make.",
-  view: "See what is included",
+  view: "View and buy",
+  kind: "Digital download",
+  back: "All products",
   empty: "Nothing on the shelf yet. Check back soon.",
   enquire: "Ask to buy on WhatsApp",
   included: "What you get",

@@ -1,7 +1,7 @@
 import type { GlobalConfig } from "payload";
 import { CACHE_TAGS } from "@/lib/cache/tags";
 import { isAdmin } from "../access";
-import { revalidateTagSafely } from "../hooks/revalidate";
+import { expireTagSafely } from "../hooks/revalidate";
 
 export const SiteSettings: GlobalConfig = {
   slug: "siteSettings",
@@ -12,7 +12,7 @@ export const SiteSettings: GlobalConfig = {
   hooks: {
     afterChange: [
       () => {
-        revalidateTagSafely(CACHE_TAGS.siteSettings);
+        expireTagSafely(CACHE_TAGS.siteSettings);
       },
     ],
   },
@@ -42,6 +42,13 @@ export const SiteSettings: GlobalConfig = {
       name: "contactEmail",
       type: "email",
       defaultValue: "rulescalemedia@gmail.com",
+    },
+    {
+      name: "showWhatsAppButton",
+      label: "Show the floating WhatsApp icon",
+      type: "checkbox",
+      defaultValue: true,
+      admin: { description: "The round icon at the bottom right of every page. Demo sites keep their own." },
     },
     {
       name: "sameAs",

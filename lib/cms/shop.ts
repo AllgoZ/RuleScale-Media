@@ -12,6 +12,7 @@ function toPublicProduct(doc: Product) {
     price: doc.price,
     summary: doc.summary,
     description: doc.description || null,
+    note: doc.note || null,
     licence: doc.licence || null,
     images: (doc.images ?? []).map((image) => ({ url: image.url, alt: image.alt })),
     files: (doc.files ?? []).map((file) => ({

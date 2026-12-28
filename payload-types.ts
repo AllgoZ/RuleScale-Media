@@ -505,6 +505,10 @@ export interface Product {
    */
   summary: string;
   /**
+   * Small text shown to buyers. Clear it to hide the note.
+   */
+  note?: string | null;
+  /**
    * Leave an empty line between paragraphs.
    */
   description?: string | null;
@@ -1257,6 +1261,7 @@ export interface ProductsSelect<T extends boolean = true> {
   type?: T;
   price?: T;
   summary?: T;
+  note?: T;
   description?: T;
   images?:
     | T
@@ -1736,6 +1741,10 @@ export interface SiteSetting {
   description?: string | null;
   url?: string | null;
   contactEmail?: string | null;
+  /**
+   * The round icon at the bottom right of every page. Demo sites keep their own.
+   */
+  showWhatsAppButton?: boolean | null;
   sameAs?:
     | {
         url: string;
@@ -2001,6 +2010,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   description?: T;
   url?: T;
   contactEmail?: T;
+  showWhatsAppButton?: T;
   sameAs?:
     | T
     | {

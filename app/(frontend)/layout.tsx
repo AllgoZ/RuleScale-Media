@@ -126,7 +126,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             contactEmail={siteSettings.contactEmail}
           />
         </div>
-        <WhatsAppButton />
+        {siteSettings.showWhatsAppButton !== false ? <WhatsAppButton /> : null}
         <AnimationObserver />
       </body>
     </html>

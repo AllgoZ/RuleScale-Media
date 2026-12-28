@@ -8,6 +8,7 @@ import * as migration_20261130_071819_add_reels_collection from './20261130_0718
 import * as migration_20261222_083430_add_demo_sites from './20261222_083430_add_demo_sites';
 import * as migration_20261228_101517_add_shop from './20261228_101517_add_shop';
 import * as migration_20261228_102327_add_shop_orders from './20261228_102327_add_shop_orders';
+import * as migration_20261228_113618_shop_note_and_whatsapp from './20261228_113618_shop_note_and_whatsapp';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261228_102327_add_shop_orders.up,
     down: migration_20261228_102327_add_shop_orders.down,
-    name: '20261228_102327_add_shop_orders'
+    name: '20261228_102327_add_shop_orders',
+  },
+  {
+    up: migration_20261228_113618_shop_note_and_whatsapp.up,
+    down: migration_20261228_113618_shop_note_and_whatsapp.down,
+    name: '20261228_113618_shop_note_and_whatsapp'
   },
 ];

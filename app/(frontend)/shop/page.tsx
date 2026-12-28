@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProductNote } from "@/components/shop/product-note";
 import { Container } from "@/components/ui/container";
 import { transformImage } from "@/lib/cloudinary";
 import { getProducts } from "@/lib/cms/shop";
@@ -20,21 +21,26 @@ export default async function ShopPage() {
   return (
     <main className="section min-h-[70vh]">
       <Container>
-        <div className="max-w-3xl">
-          <h1 className="text-editorial text-balance">{SHOP_COPY.title}</h1>
-          <p className="text-lead mt-6 max-w-xl">{SHOP_COPY.lead}</p>
-          <Link href="/shop/access" className="mt-4 flex min-h-11 items-center text-sm font-semibold text-accent-deep">
-            {SHOP_COPY.owned}
-          </Link>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">
+          <h1 className="text-editorial text-balance lg:col-span-6 lg:col-start-1 lg:row-start-1">{SHOP_COPY.title}</h1>
+          <div className="lg:col-span-4 lg:col-start-9 lg:row-start-1">
+            <p className="text-lead">{SHOP_COPY.lead}</p>
+            <Link href="/shop/access" className="mt-2 flex min-h-11 items-center text-sm font-semibold text-accent-deep">
+              {SHOP_COPY.owned}
+            </Link>
+          </div>
         </div>
 
         {products.length ? (
-          <ul className="mt-12 flex flex-col gap-16 md:mt-16 md:gap-24">
+          <ul className="mt-10 flex flex-col gap-8 md:mt-12">
             {products.map((product, index) => (
               <li key={product.slug}>
-                <Link href={`/shop/${product.slug}`} className="group grid gap-6 lg:grid-cols-12 lg:gap-x-8">
+                <Link
+                  href={`/shop/${product.slug}`}
+                  className="group grid overflow-hidden rounded-md bg-white lg:grid-cols-12"
+                >
                   <span
-                    className={`relative block aspect-[4/3] overflow-hidden rounded-md bg-surface lg:row-start-1 lg:col-span-8 ${index % 2 ? "lg:col-start-5" : "lg:col-start-1"}`}
+                    className={`relative block aspect-[4/3] overflow-hidden bg-surface lg:col-span-8 lg:row-start-1 ${index % 2 ? "lg:col-start-5" : "lg:col-start-1"}`}
                   >
                     {product.images[0] ? (
                       <Image
@@ -48,16 +54,22 @@ export default async function ShopPage() {
                     ) : null}
                   </span>
                   <span
-                    className={`block self-end lg:row-start-1 lg:col-span-4 ${index % 2 ? "lg:col-start-1" : "lg:col-start-9"}`}
+                    className={`flex flex-col justify-center p-6 md:p-10 lg:col-span-4 lg:row-start-1 ${index % 2 ? "lg:col-start-1" : "lg:col-start-9"}`}
                   >
-                    <span className="text-section block text-balance">{product.name}</span>
-                    <span className="mt-4 block text-ink-soft">{product.summary}</span>
-                    <span className="mt-6 block font-heading text-2xl font-extrabold">
+                    <span className="self-start rounded-full bg-paper px-3 py-1 text-xs font-semibold">{SHOP_COPY.kind}</span>
+                    <span className="text-section mt-4 block text-balance">{product.name}</span>
+                    <span className="mt-3 block text-ink-soft">{product.summary}</span>
+                    <span className="mt-6 block font-heading text-3xl font-extrabold tracking-tight">
                       {formatPrice(product.price)}
                     </span>
-                    <span className="mt-2 flex min-h-11 items-center text-sm font-semibold text-accent-deep">
+                    <span className="mt-5 flex h-12 items-center justify-center rounded-full bg-accent-deep px-6 font-heading text-[15px] font-semibold text-white transition-colors group-hover:bg-ink">
                       {SHOP_COPY.view}
                     </span>
+                    {product.note ? (
+                      <span className="mt-4 block">
+                        <ProductNote>{product.note}</ProductNote>
+                      </span>
+                    ) : null}
                   </span>
                 </Link>
               </li>
