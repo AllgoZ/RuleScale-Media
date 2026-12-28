@@ -7,6 +7,7 @@ import { getFooter } from "@/lib/cms/footer";
 import { getHomepage } from "@/lib/cms/homepage";
 import { getNavigation } from "@/lib/cms/navigation";
 import { getSiteSettings } from "@/lib/cms/settings";
+import { getPolicies } from "@/lib/cms/shop";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -44,12 +45,21 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [navigation, footer, siteSettings, homepage] = await Promise.all([
+  const [navigation, footer, siteSettings, homepage, policies] = await Promise.all([
     getNavigation(),
     getFooter(),
     getSiteSettings(),
     getHomepage(),
+    getPolicies(),
   ]);
+
+  const footerWithPolicies = {
+    ...footer,
+    legalLinks: [
+      ...footer.legalLinks,
+      ...policies.map((policy) => ({ label: policy.title, href: `/policies/${policy.slug}` })),
+    ],
+  };
 
   const jsonLd = [
     organizationSchema(siteSettings),
@@ -106,8 +116,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             {children}
           </div>
           <Footer
-            footer={footer}
-            companyLinks={navigation.links}
+            footer={footerWithPolicies}
+            companyLinks={
+              navigation.links.some((link) => link.href === "/shop")
+                ? navigation.links
+                : [...navigation.links, { label: "Shop", href: "/shop" }]
+            }
             siteName={siteSettings.siteName}
             contactEmail={siteSettings.contactEmail}
           />

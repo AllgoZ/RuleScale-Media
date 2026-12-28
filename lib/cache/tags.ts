@@ -16,6 +16,8 @@ export const CACHE_TAGS = {
   reels: "reels",
   /** Demo site lookups. */
   demoSites: "demo-sites",
+  /** Shop products and policy pages. */
+  shop: "shop",
   /** Any portfolio *list*-shaped read: featured homepage items, the video gallery,
    * related work. */
   portfolio: "portfolio",

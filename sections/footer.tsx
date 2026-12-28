@@ -165,7 +165,7 @@ export function Footer({
             © {year} {siteName}. All rights reserved.
           </p>
           {legal.length ? (
-            <ul className="flex items-center gap-6">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {legal.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="transition-colors hover:text-white">

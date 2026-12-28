@@ -78,7 +78,7 @@ export function Header({
       <Container className="grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/#top"
-          className="flex items-center gap-2.5 justify-self-start font-heading text-[17px] font-extrabold leading-none tracking-tight"
+          className="flex items-center gap-2.5 justify-self-start whitespace-nowrap font-heading text-[17px] font-extrabold leading-none tracking-tight"
         >
           <span aria-hidden="true">
             <LogoMark size={30} />
@@ -86,7 +86,7 @@ export function Header({
           {siteName}
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Primary">
           {PRIMARY_NAV.map((link) => (
             <Link
               key={link.href}

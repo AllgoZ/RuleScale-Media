@@ -17,9 +17,12 @@ import { Leads } from "./payload/collections/leads";
 import { Media } from "./payload/collections/media";
 import { Meetings } from "./payload/collections/meetings";
 import { Portfolio } from "./payload/collections/portfolio";
+import { Orders } from "./payload/collections/orders";
 import { Posts } from "./payload/collections/posts";
+import { Products } from "./payload/collections/products";
 import { Projects } from "./payload/collections/projects";
 import { Reels } from "./payload/collections/reels";
+import { ShopAttempts } from "./payload/collections/shop-attempts";
 import { Tags } from "./payload/collections/tags";
 import { Testimonials } from "./payload/collections/testimonials";
 import { Users } from "./payload/collections/users";
@@ -27,6 +30,7 @@ import { Footer } from "./payload/globals/footer";
 import { Homepage } from "./payload/globals/homepage";
 import { Navigation } from "./payload/globals/navigation";
 import { SEOSettings } from "./payload/globals/seo-settings";
+import { ShopPolicies } from "./payload/globals/shop-policies";
 import { SiteSettings } from "./payload/globals/site-settings";
 import { migrations } from "./migrations";
 
@@ -62,6 +66,9 @@ export default buildConfig({
     Portfolio,
     Reels,
     DemoSites,
+    Products,
+    Orders,
+    ShopAttempts,
     Leads,
     InfluencerApplications,
     Clients,
@@ -70,7 +77,7 @@ export default buildConfig({
     Files,
     Meetings,
   ],
-  globals: [Homepage, Navigation, Footer, SiteSettings, SEOSettings],
+  globals: [Homepage, Navigation, Footer, SiteSettings, SEOSettings, ShopPolicies],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

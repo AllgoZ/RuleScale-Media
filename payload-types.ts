@@ -78,6 +78,9 @@ export interface Config {
     portfolio: Portfolio;
     reels: Reel;
     'demo-sites': DemoSite;
+    products: Product;
+    orders: Order;
+    'shop-attempts': ShopAttempt;
     leads: Lead;
     'influencer-applications': InfluencerApplication;
     clients: Client;
@@ -103,6 +106,9 @@ export interface Config {
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     reels: ReelsSelect<false> | ReelsSelect<true>;
     'demo-sites': DemoSitesSelect<false> | DemoSitesSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    'shop-attempts': ShopAttemptsSelect<false> | ShopAttemptsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'influencer-applications': InfluencerApplicationsSelect<false> | InfluencerApplicationsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
@@ -125,6 +131,7 @@ export interface Config {
     footer: Footer;
     siteSettings: SiteSetting;
     seoSettings: SeoSetting;
+    'shop-policies': ShopPolicy;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
@@ -132,6 +139,7 @@ export interface Config {
     footer: FooterSelect<false> | FooterSelect<true>;
     siteSettings: SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     seoSettings: SeoSettingsSelect<false> | SeoSettingsSelect<true>;
+    'shop-policies': ShopPoliciesSelect<false> | ShopPoliciesSelect<true>;
   };
   locale: null;
   widgets: {
@@ -481,6 +489,98 @@ export interface DemoSite {
   createdAt: string;
 }
 /**
+ * Items in the shop. Each published product opens at www.rulescale.in/shop/<link name>.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  name: string;
+  slug: string;
+  type: 'digital';
+  price: number;
+  /**
+   * One or two sentences, shown under the name and in search results.
+   */
+  summary: string;
+  /**
+   * Leave an empty line between paragraphs.
+   */
+  description?: string | null;
+  /**
+   * The first photo is the main one.
+   */
+  images: {
+    url: string;
+    alt: string;
+    id?: string | null;
+  }[];
+  /**
+   * Stored privately. Add a ZIP of everything if you want a Download all.
+   */
+  files?:
+    | {
+        /**
+         * For example Assembly guide.
+         */
+        label: string;
+        key: string;
+        fileName?: string | null;
+        size?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What the buyer may and may not do with the files.
+   */
+  licence?: string | null;
+  /**
+   * Tick to show it in the shop.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * To help a buyer who lost their ID, search their phone number and send them the access ID. After refunding in Razorpay, set the status to Refunded.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  accessId: string;
+  name: string;
+  phone: string;
+  product?: (number | null) | Product;
+  productName: string;
+  price: number;
+  status: 'pending' | 'paid' | 'refunded';
+  mode: 'test' | 'live';
+  razorpayOrderId: string;
+  razorpayPaymentId?: string | null;
+  paidAt?: string | null;
+  devices?:
+    | {
+        tokenHash: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-attempts".
+ */
+export interface ShopAttempt {
+  id: number;
+  key: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
@@ -822,6 +922,18 @@ export interface PayloadLockedDocument {
         value: number | DemoSite;
       } | null)
     | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'shop-attempts';
+        value: number | ShopAttempt;
+      } | null)
+    | ({
         relationTo: 'leads';
         value: number | Lead;
       } | null)
@@ -1132,6 +1244,72 @@ export interface DemoSitesSelect<T extends boolean = true> {
   htmlUrl?: T;
   wireframeUrl?: T;
   published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  type?: T;
+  price?: T;
+  summary?: T;
+  description?: T;
+  images?:
+    | T
+    | {
+        url?: T;
+        alt?: T;
+        id?: T;
+      };
+  files?:
+    | T
+    | {
+        label?: T;
+        key?: T;
+        fileName?: T;
+        size?: T;
+        id?: T;
+      };
+  licence?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  accessId?: T;
+  name?: T;
+  phone?: T;
+  product?: T;
+  productName?: T;
+  price?: T;
+  status?: T;
+  mode?: T;
+  razorpayOrderId?: T;
+  razorpayPaymentId?: T;
+  paidAt?: T;
+  devices?:
+    | T
+    | {
+        tokenHash?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-attempts_select".
+ */
+export interface ShopAttemptsSelect<T extends boolean = true> {
+  key?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1595,6 +1773,21 @@ export interface SeoSetting {
   createdAt?: string | null;
 }
 /**
+ * Each box becomes a page linked in the footer. Leave an empty line between paragraphs; start a line with ## for a heading. Empty boxes are not shown.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-policies".
+ */
+export interface ShopPolicy {
+  id: number;
+  terms?: string | null;
+  privacy?: string | null;
+  refunds?: string | null;
+  shipping?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage_select".
  */
@@ -1835,6 +2028,19 @@ export interface SeoSettingsSelect<T extends boolean = true> {
   twitterHandle?: T;
   robotsIndex?: T;
   robotsFollow?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-policies_select".
+ */
+export interface ShopPoliciesSelect<T extends boolean = true> {
+  terms?: T;
+  privacy?: T;
+  refunds?: T;
+  shipping?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

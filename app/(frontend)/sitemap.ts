@@ -3,6 +3,7 @@ import { getAuthors } from "@/lib/cms/authors";
 import { getCategories } from "@/lib/cms/categories";
 import { getPublishedPosts } from "@/lib/cms/posts";
 import { getAllPortfolioItems } from "@/lib/cms/portfolio";
+import { getPolicies, getProducts } from "@/lib/cms/shop";
 import { getTags } from "@/lib/cms/tags";
 import { SITE_URL } from "@/lib/constants";
 
@@ -20,12 +21,14 @@ export const dynamic = "force-dynamic";
 // (e.g. scripts running outside a request context). SITE_URL carries zero
 // caching risk, so the sitemap can't regress this way again.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, categories, tags, authors, portfolioItems] = await Promise.all([
+  const [posts, categories, tags, authors, portfolioItems, products, policies] = await Promise.all([
     getPublishedPosts({ limit: 1000 }),
     getCategories(),
     getTags(),
     getAuthors(),
     getAllPortfolioItems(),
+    getProducts(),
+    getPolicies(),
   ]);
 
   return [
@@ -74,6 +77,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },
+    ...(products.length
+      ? [{ url: `${SITE_URL}/shop`, changeFrequency: "weekly" as const, priority: 0.7 }]
+      : []),
+    ...products.map((product) => ({
+      url: `${SITE_URL}/shop/${product.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...policies.map((policy) => ({
+      url: `${SITE_URL}/policies/${policy.slug}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
     ...portfolioItems.map((item) => ({
       url:
         item.mediaType === "video"

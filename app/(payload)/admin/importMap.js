@@ -25,6 +25,8 @@ import { CloudinaryUploadField as CloudinaryUploadField_b998de9fb42d7c886db7e346
 import { ReelVideoUploadField as ReelVideoUploadField_cc2fd1edbf4b866c3f826fcf28c395f8 } from '@/payload/admin-views/reel-video-upload-field'
 import { DemoHtmlUploadField as DemoHtmlUploadField_1641680cb7e20f3aba581e6c9b3b81fa } from '@/payload/admin-views/demo-upload-fields'
 import { DemoWireframeUploadField as DemoWireframeUploadField_1641680cb7e20f3aba581e6c9b3b81fa } from '@/payload/admin-views/demo-upload-fields'
+import { ShopImageUploadField as ShopImageUploadField_b734ad433eda51ef0843cbc45d89cc91 } from '@/payload/admin-views/shop-upload-fields'
+import { ShopFileUploadField as ShopFileUploadField_b734ad433eda51ef0843cbc45d89cc91 } from '@/payload/admin-views/shop-upload-fields'
 import { LeadsExportButton as LeadsExportButton_dad8e43d61f7b8856f262ac9cef7ccbe } from '@/payload/admin-views/leads-export-button'
 import { BusinessDashboardNavLink as BusinessDashboardNavLink_637ae5f879c422e20a65f1d497b20e8c } from '@/payload/admin-views/dashboard-nav-link'
 import { BusinessDashboardView as BusinessDashboardView_b3fab2ddbe6e7236e1b53de41991a6f1 } from '@/payload/admin-views/business-dashboard'
@@ -59,6 +61,8 @@ export const importMap = {
   "@/payload/admin-views/reel-video-upload-field#ReelVideoUploadField": ReelVideoUploadField_cc2fd1edbf4b866c3f826fcf28c395f8,
   "@/payload/admin-views/demo-upload-fields#DemoHtmlUploadField": DemoHtmlUploadField_1641680cb7e20f3aba581e6c9b3b81fa,
   "@/payload/admin-views/demo-upload-fields#DemoWireframeUploadField": DemoWireframeUploadField_1641680cb7e20f3aba581e6c9b3b81fa,
+  "@/payload/admin-views/shop-upload-fields#ShopImageUploadField": ShopImageUploadField_b734ad433eda51ef0843cbc45d89cc91,
+  "@/payload/admin-views/shop-upload-fields#ShopFileUploadField": ShopFileUploadField_b734ad433eda51ef0843cbc45d89cc91,
   "@/payload/admin-views/leads-export-button#LeadsExportButton": LeadsExportButton_dad8e43d61f7b8856f262ac9cef7ccbe,
   "@/payload/admin-views/dashboard-nav-link#BusinessDashboardNavLink": BusinessDashboardNavLink_637ae5f879c422e20a65f1d497b20e8c,
   "@/payload/admin-views/business-dashboard#BusinessDashboardView": BusinessDashboardView_b3fab2ddbe6e7236e1b53de41991a6f1,

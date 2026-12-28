@@ -46,3 +46,20 @@ export const TEMPLATES_COPY = {
   open: "Open site",
   empty: "No templates published yet.",
 };
+
+/** The /shop page. */
+export const SHOP_COPY = {
+  title: "Shop",
+  lead: "Designs from our studio, ready to download and make.",
+  view: "See what is included",
+  empty: "Nothing on the shelf yet. Check back soon.",
+  enquire: "Ask to buy on WhatsApp",
+  included: "What you get",
+  buy: "Buy and download",
+  pay: "Continue to payment",
+  payNote: "Secure payment by Razorpay. Your number lets you reopen your files.",
+  download: "Download your files",
+  accessTitle: "Your downloads",
+  owned: "Already bought? Open your files",
+  licence: "Licence",
+} as const;
